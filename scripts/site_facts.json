@@ -1,0 +1,17 @@
+{
+  "_comment": "Expected facts, copied from seo-aeo-agents/config/business.md. Update both together.",
+  "name_contains": "Chad Kish",
+  "telephone": "+1-864-859-3985",
+  "streetAddress": "114 NW Main St",
+  "addressLocality": "Easley",
+  "addressRegion": "SC",
+  "postalCode": "29640",
+  "latitude": 34.8304104,
+  "longitude": -82.6045691,
+  "google_site_verification": "36UetwEwdlHrMx4r9pdbLrkOMpMeU59xmctCYovjZ_U",
+  "max_page_kb": 300,
+  "banned_phrases": [
+    "multiple carriers", "compare rates from", "30\\+ carriers", "4\\.9\\s*★", "BBB A\\+",
+    "#XXXXXXXX", "save \\$\\d", "saved us", "less than \\$\\d+\\s*/\\s*month", "Hwy 153", "4891"
+  ]
+}

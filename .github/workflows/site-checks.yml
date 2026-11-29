@@ -1,0 +1,31 @@
+# Runs on every push and pull request to the website repo, plus weekly against the live site.
+# A red X on a commit means something customers or AI engines would see is wrong.
+name: Website checks
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 12 * * 1"     # weekly speed check of the live site
+  workflow_dispatch: {}
+jobs:
+  facts-schema-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_site.py .
+  speed:
+    # Lighthouse on every page of the LIVE site (after Netlify publishes), using Unlighthouse CI.
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Wait for Netlify to publish
+        if: github.event_name == 'push'
+        run: sleep 120
+      - name: Unlighthouse (fails if any page scores under the budget)
+        run: npx -y @unlighthouse/cli@latest --site https://chadkishagency.com --ci --budget 80
